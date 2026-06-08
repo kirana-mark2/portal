@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "title": "Konfigurasi OSPF pada Cisco ISR 4000 Series",
+    "category": "Cisco",
+    "date": "2025-12-15",
+    "thumbnail": "/static/img/articles/ospf.jpg",
+    "summary": "Panduan lengkap konfigurasi OSPF pada router Cisco ISR 4000 untuk jaringan enterprise.",
+    "content": "<h3>Pendahuluan</h3><p>Open Shortest Path First (OSPF) adalah protokol routing link-state yang banyak digunakan pada jaringan enterprise.</p><h3>Konfigurasi Dasar</h3><pre><code class='language-bash'>router ospf 1\n network 10.0.0.0 0.0.0.255 area 0\n network 192.168.1.0 0.0.0.255 area 0\n passive-interface default\n no passive-interface GigabitEthernet0/0/0\n!</code></pre><h3>Verifikasi</h3><pre><code class='language-bash'>Router# show ip ospf neighbor\nRouter# show ip route ospf\nRouter# show ip ospf database</code></pre>",
+    "tags": [
+      "routing",
+      "ospf",
+      "cisco"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Setup Fortigate Firewall — VPN Site-to-Site IPSec",
+    "category": "Fortigate",
+    "date": "2025-11-28",
+    "thumbnail": "/static/img/articles/fortigate.jpg",
+    "summary": "Langkah-langkah konfigurasi VPN IPSec site-to-Site pada Fortigate Firewall.",
+    "content": "<h3>Topologi</h3><p>Site A (10.0.1.0/24) ↔ Site B (10.0.2.0/24) via VPN IPSec.</p><h3>Phase 1</h3><pre><code class='language-bash'>config vpn ipsec phase1-interface\n  edit \"VPN-SiteB\"\n    set interface \"wan1\"\n    set peertype any\n    set proposal aes256-sha256\n    set remote-gw 203.0.113.2\n    set psksecret \"YourPreSharedKey\"\n  next\nend</code></pre><h3>Phase 2</h3><pre><code class='language-bash'>config vpn ipsec phase2-interface\n  edit \"VPN-SiteB-p2\"\n    set phase1name \"VPN-SiteB\"\n    set proposal aes256-sha256\n    set src-subnet 10.0.1.0 255.255.255.0\n    set dst-subnet 10.0.2.0 255.255.255.0\n  next\nend</code></pre>",
+    "tags": [
+      "vpn",
+      "ipsec",
+      "fortigate"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "MikroTik RouterOS — Queue Tree untuk Bandwidth Management",
+    "category": "MikroTik",
+    "date": "2025-11-10",
+    "thumbnail": "/static/img/articles/mikrotik.jpg",
+    "summary": "Mengatur bandwidth menggunakan Queue Tree pada MikroTik RouterOS.",
+    "content": "<h3>Queue Tree</h3><p>Queue Tree Cocok untuk mengatur bandwidth berdasarkan jalur paket.</p><pre><code class='language-bash'>/queue tree add name=\"Download\" parent=global queue=default limit-at=50M max-limit=100M\n/queue tree add name=\"Upload\" parent=global queue=default limit-at=20M max-limit=50M\n/queue tree add name=\"Download-Users\" parent=Download packet-mark=users_packet limit-at=30M max-limit=50M\n/queue tree add name=\"Download-VIP\" parent=Download packet-mark=vip_packet limit-at=20M max-limit=50M</code></pre><h3>Mangle untuk Marking</h3><pre><code class='language-bash'>/ip firewall mangle add chain=forward src-address=192.168.1.0/24 action=mark-packet new-packet-mark=users_packet\n/ip firewall mangle add chain=forward src-address=192.168.1.10 action=mark-packet new-packet-mark=vip_packet</code></pre>",
+    "tags": [
+      "queue",
+      "bandwidth",
+      "mikrotik"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Dockerize Network Monitoring Stack",
+    "category": "Docker",
+    "date": "2025-10-22",
+    "thumbnail": "/static/img/articles/docker.jpg",
+    "summary": "Membangun stack monitoring jaringan (Prometheus + Grafana) menggunakan Docker Compose.",
+    "content": "<h3>Docker Compose</h3><pre><code class='language-yaml'>version: '3'\nservices:\n  prometheus:\n    image: prom/prometheus\n    ports:\n      - \"9090:9090\"\n    volumes:\n      - ./prometheus.yml:/etc/prometheus/prometheus.yml\n    restart: unless-stopped\n\n  grafana:\n    image: grafana/grafana\n    ports:\n      - \"3000:3000\"\n    environment:\n      - GF_SECURITY_ADMIN_PASSWORD=admin123\n    depends_on:\n      - prometheus\n    restart: unless-stopped</code></pre>",
+    "tags": [
+      "docker",
+      "prometheus",
+      "grafana"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Linux Network Tuning untuk High-Performance Server",
+    "category": "Linux",
+    "date": "2025-10-05",
+    "thumbnail": "/static/img/articles/linux.jpg",
+    "summary": "Optimasi networking pada Linux server untuk throughput dan latency terbaik.",
+    "content": "<h3>Sysctl Tuning</h3><pre><code class='language-bash'># /etc/sysctl.conf\nnet.core.rmem_max = 16777216\nnet.core.wmem_max = 16777216\nnet.ipv4.tcp_rmem = 4096 87380 16777216\nnet.ipv4.tcp_wmem = 4096 65536 16777216\nnet.core.netdev_max_backlog = 5000\nnet.ipv4.tcp_congestion_control = bbr\nnet.ipv4.tcp_fastopen = 3</code></pre><h3>Menerapkan</h3><pre><code class='language-bash'>sudo sysctl -p</code></pre>",
+    "tags": [
+      "linux",
+      "tuning",
+      "performance"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Zabbix Monitoring — Template untuk Cisco Switch",
+    "category": "Monitoring",
+    "date": "2025-09-18",
+    "thumbnail": "/static/img/articles/zabbix.jpg",
+    "summary": "Membuat custom template Zabbix untuk monitoring Cisco switch via SNMP.",
+    "content": "<h3>SNMP Configuration</h3><pre><code class='language-bash'># Pada Cisco Switch\nsnmp-server community public RO\nsnmp-server enable traps snmp linkdown linkup\nsnmp-server host 10.0.0.100 version 2c public</code></pre><h3>Zabbix Template</h3><p>Import template XML dan hubungkan ke host. Item akan otomatis discovery interface via SNMP.</p>",
+    "tags": [
+      "zabbix",
+      "snmp",
+      "cisco"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Network Automation dengan Python Netmiko",
+    "category": "Automation",
+    "date": "2025-09-01",
+    "thumbnail": "/static/img/articles/automation.jpg",
+    "summary": "Otomatisasi konfigurasi jaringan menggunakan Python dan library Netmiko.",
+    "content": "<h3>Script Python</h3><pre><code class='language-python'>from netmiko import ConnectHandler\n\nrouter = {\n    'device_type': 'cisco_ios',\n    'host': '192.168.1.1',\n    'username': 'admin',\n    'password': 'cisco123',\n}\n\nconn = ConnectHandler(**router)\noutput = conn.send_config_set([\n    'ntp server 10.0.0.10',\n    'logging host 10.0.0.20',\n    'ip name-server 8.8.8.8',\n])\nprint(output)\nconn.save_config()\nconn.disconnect()</code></pre>",
+    "tags": [
+      "python",
+      "netmiko",
+      "automation"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "AI Agent untuk Network Troubleshooting",
+    "category": "AI & Agentic AI",
+    "date": "2025-08-15",
+    "thumbnail": "/static/img/articles/ai.jpg",
+    "summary": "Membangun AI agent yang membantu mendiagnosis masalah jaringan secara otomatis.",
+    "content": "<h3>Konsep</h3><p>AI Agent menganalisis log, SNMP data, dan traceroute untuk memberikan rekomendasi troubleshooting.</p><h3>Prompt Engineering</h3><pre><code class='language-text'>Anda adalah Network Engineer expert. Analisis log berikut dan berikan diagnosis serta solusi:\n\n{log_content}\n\nFormat output:\n1. Diagnosis\n2. Root Cause\n3. Solusi\n4. Prevention</code></pre>",
+    "tags": [
+      "ai",
+      "troubleshooting",
+      "automation"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Troubleshooting Jaringan — Methodical Approach",
+    "category": "Network Troubleshooting",
+    "date": "2025-07-28",
+    "thumbnail": "/static/img/articles/troubleshoot.jpg",
+    "summary": "Pendekatan sistematis untuk troubleshooting masalah jaringan.",
+    "content": "<h3>OSI Model Approach</h3><p>Troubleshooting dari Layer 1 (Physical) hingga Layer 7 (Application).</p><h3>Checklist</h3><pre><code class='language-bash'># Layer 1 - Physical\nshow interfaces status\nshow interface counters errors\n\n# Layer 2 - Data Link\nshow mac address-table\nshow vlan brief\nshow spanning-tree\n\n# Layer 3 - Network\nshow ip route\nshow ip interface brief\nping <gateway>\ntrace <destination>\n\n# Layer 4 - Transport\ntelnet <ip> <port>\nnetstat -tlnp\n\n# Layer 7 - Application\ncurl -v <url>\ndig <domain></code></pre>",
+    "tags": [
+      "troubleshooting",
+      "osi",
+      "methodology"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Sangfor NGAF — Deployment Next-Gen Firewall",
+    "category": "Sangfor",
+    "date": "2025-07-10",
+    "thumbnail": "/static/img/articles/sangfor.jpg",
+    "summary": "Panduan deployment Sangfor NGAF untuk keamanan jaringan enterprise.",
+    "content": "<h3>Initial Setup</h3><pre><code class='language-bash'># Login via console\nUsername: admin\nPassword: admin\n\n# Configure management interface\nifconfig eth0 10.0.0.1/24\nroute add default gw 10.0.0.254\n\n# Enable Web UI\nservice web enable\nservice ssl-vpn enable</code></pre><h3>Policy Configuration</h3><p>Buat security policy berdasarkan zone: Internal → DMZ → External.</p>",
+    "tags": [
+      "sangfor",
+      "ngaf",
+      "firewall"
+    ]
+  }
+]

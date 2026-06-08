@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Saya — Dedy Ods</title>
+  <link href="/static/tailwind.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans antialiased">
+
+  <!-- Navbar (same as index) -->
+  <nav class="bg-gray-800/90 backdrop-blur-md border-b border-gray-700 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold text-blue-400 flex items-center gap-2">
+        <i class="fas fa-network-wired"></i> Dedy Ods
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm">
+        <a href="/" class="hover:text-blue-400 transition">Beranda</a>
+        <a href="/about" class="text-blue-400 font-semibold">Tentang</a>
+        <a href="/portfolio" class="hover:text-blue-400 transition">Portfolio</a>
+        <a href="/articles" class="hover:text-blue-400 transition">Artikel</a>
+        <a href="/contact" class="hover:text-blue-400 transition">Kontak</a>
+        <a href="/login" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-sm font-semibold">
+          <i class="fas fa-sign-in-alt mr-1"></i> Login
+        </a>
+      </div>
+      <button id="mobileMenuBtn" class="md:hidden text-gray-300 hover:text-blue-400">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-gray-800 border-t border-gray-700 px-6 py-4 space-y-3 text-sm">
+      <a href="/" class="block hover:text-blue-400">Beranda</a>
+      <a href="/about" class="block text-blue-400 font-semibold">Tentang</a>
+      <a href="/portfolio" class="block hover:text-blue-400">Portfolio</a>
+      <a href="/articles" class="block hover:text-blue-400">Artikel</a>
+      <a href="/contact" class="block hover:text-blue-400">Kontak</a>
+      <a href="/login" class="block text-blue-400 font-semibold">Login</a>
+    </div>
+  </nav>
+
+  <!-- About Section -->
+  <section class="max-w-5xl mx-auto px-6 py-16">
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <h1 class="text-4xl font-bold mb-4 bg-gradient-to-r from-white to-blue-400 bg-clip-text text-transparent">
+        Tentang Saya
+      </h1>
+      <p class="text-gray-400 max-w-2xl mx-auto">Network Engineer berpengalaman dengan fokus pada infrastruktur, keamanan, dan otomatisasi jaringan.</p>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="bg-gray-800 border border-gray-700 rounded-2xl p-8 mb-12 flex flex-col md:flex-row items-center gap-8">
+      <div class="w-32 h-32 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 p-1 shadow-xl shrink-0">
+        <div class="w-full h-full rounded-full bg-gray-800 flex items-center justify-center">
+          <i class="fas fa-user text-4xl text-gray-500"></i>
+        </div>
+      </div>
+      <div class="text-center md:text-left">
+        <h2 class="text-2xl font-bold mb-2">Dedy Ods</h2>
+        <p class="text-blue-400 font-semibold mb-3"><i class="fas fa-server mr-2"></i>Network Engineer</p>
+        <p class="text-gray-400 leading-relaxed">
+          Memiliki pengalaman lebih dari 5 tahun dalam merancang, mengimplementasikan, dan memelihara infrastruktur jaringan enterprise.
+          Ahli dalam routing & switching, firewall, network monitoring, dan otomatisasi menggunakan Python dan Ansible.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2 justify-center md:justify-start">
+          <span class="px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full text-sm">CCNA</span>
+          <span class="px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full text-sm">Fortinet NSE4</span>
+          <span class="px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full text-sm">MikroTik MTCNA</span>
+          <span class="px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full text-sm">Docker</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Work Experience -->
+    <div class="mb-12">
+      <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+        <i class="fas fa-briefcase text-blue-400"></i> Pengalaman Kerja
+      </h2>
+      <div class="space-y-6">
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-blue-500/50 transition">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+            <h3 class="text-lg font-semibold">Senior Network Engineer</h3>
+            <span class="text-sm text-blue-400">2022 — Sekarang</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-2">PT. Teknologi Nusantara</p>
+          <p class="text-gray-500 text-sm">Merancang dan mengimplementasikan arsitektur jaringan multi-site. Mengelola firewall Fortigate, Cisco switch/router, dan monitoring dengan Zabbix & Grafana.</p>
+        </div>
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-blue-500/50 transition">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+            <h3 class="text-lg font-semibold">Network Administrator</h3>
+            <span class="text-sm text-blue-400">2019 — 2022</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-2">PT. Solusi Digital Indonesia</p>
+          <p class="text-gray-500 text-sm">Mengelola infrastruktur jaringan LAN/WAN, troubleshooting, dan implementasi VPN site-to-site. Migrasi dari legacy network ke SD-WAN.</p>
+        </div>
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-blue-500/50 transition">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+            <h3 class="text-lg font-semibold">Junior Network Engineer</h3>
+            <span class="text-sm text-blue-400">2017 — 2019</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-2">PT. Koneksi Mandiri</p>
+          <p class="text-gray-500 text-sm">Konfigurasi router MikroTik dan Cisco. Instalasi dan maintenance jaringan kabel fiber optik. Dokumentasi topologi jaringan.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="mb-12">
+      <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+        <i class="fas fa-code text-blue-400"></i> Keahlian
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-5 hover:border-blue-500/50 transition">
+          <i class="fas fa-network-wired text-blue-400 text-2xl mb-3"></i>
+          <h3 class="font-semibold mb-1">Routing & Switching</h3>
+          <p class="text-gray-500 text-sm">OSPF, BGP, VLAN, STP, VRRP</p>
+        </div>
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-5 hover:border-blue-500/50 transition">
+          <i class="fas fa-shield-halved text-blue-400 text-2xl mb-3"></i>
+          <h3 class="font-semibold mb-1">Network Security</h3>
+          <p class="text-gray-500 text-sm">Fortigate, IPTables, ACL, VPN</p>
+        </div>
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-5 hover:border-blue-500/50 transition">
+          <i class="fas fa-chart-line text-blue-400 text-2xl mb-3"></i>
+          <h3 class="font-semibold mb-1">Monitoring</h3>
+          <p class="text-gray-500 text-sm">Zabbix, Grafana, Prometheus, SNMP</p>
+        </div>
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-5 hover:border-blue-500/50 transition">
+          <i class="fas fa-robot text-blue-400 text-2xl mb-3"></i>
+          <h3 class="font-semibold mb-1">Automation</h3>
+          <p class="text-gray-500 text-sm">Python, Ansible, Netmiko, NAPALM</p>
+        </div>
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-5 hover:border-blue-500/50 transition">
+          <i class="fab fa-docker text-blue-400 text-2xl mb-3"></i>
+          <h3 class="font-semibold mb-1">Containerization</h3>
+          <p class="text-gray-500 text-sm">Docker, Docker Compose, Kubernetes</p>
+        </div>
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-5 hover:border-blue-500/50 transition">
+          <i class="fab fa-linux text-blue-400 text-2xl mb-3"></i>
+          <h3 class="font-semibold mb-1">Linux Administration</h3>
+          <p class="text-gray-500 text-sm">Ubuntu, CentOS, Debian, Shell Script</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div class="mb-12">
+      <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+        <i class="fas fa-certificate text-blue-400"></i> Sertifikasi
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-5 flex items-center gap-4">
+          <div class="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center shrink-0">
+            <i class="fas fa-award text-blue-400 text-xl"></i>
+          </div>
+          <div>
+            <h3 class="font-semibold">Cisco CCNA</h3>
+            <p class="text-gray-500 text-sm">Cisco Systems — 2020</p>
+          </div>
+        </div>
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-5 flex items-center gap-4">
+          <div class="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center shrink-0">
+            <i class="fas fa-award text-blue-400 text-xl"></i>
+          </div>
+          <div>
+            <h3 class="font-semibold">Fortinet NSE 4</h3>
+            <p class="text-gray-500 text-sm">Fortinet — 2021</p>
+          </div>
+        </div>
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-5 flex items-center gap-4">
+          <div class="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center shrink-0">
+            <i class="fas fa-award text-blue-400 text-xl"></i>
+          </div>
+          <div>
+            <h3 class="font-semibold">MikroTik MTCNA</h3>
+            <p class="text-gray-500 text-sm">MikroTik — 2019</p>
+          </div>
+        </div>
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-5 flex items-center gap-4">
+          <div class="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center shrink-0">
+            <i class="fas fa-award text-blue-400 text-xl"></i>
+          </div>
+          <div>
+            <h3 class="font-semibold">Linux Foundation LFCS</h3>
+            <p class="text-gray-500 text-sm">Linux Foundation — 2022</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Technologies -->
+    <div>
+      <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+        <i class="fas fa-microchip text-blue-400"></i> Teknologi yang Dikuasai
+      </h2>
+      <div class="flex flex-wrap gap-3">
+        <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm hover:border-blue-500/50 transition">Cisco IOS</span>
+        <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm hover:border-blue-500/50 transition">FortiOS</span>
+        <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm hover:border-blue-500/50 transition">MikroTik RouterOS</span>
+        <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm hover:border-blue-500/50 transition">Sangfor</span>
+        <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm hover:border-blue-500/50 transition">Docker</span>
+        <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm hover:border-blue-500/50 transition">Kubernetes</span>
+        <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm hover:border-blue-500/50 transition">Zabbix</span>
+        <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm hover:border-blue-500/50 transition">Grafana</span>
+        <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm hover:border-blue-500/50 transition">Prometheus</span>
+        <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm hover:border-blue-500/50 transition">Python</span>
+        <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm hover:border-blue-500/50 transition">Ansible</span>
+        <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm hover:border-blue-500/50 transition">Ubuntu Server</span>
+        <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm hover:border-blue-500/50 transition">CentOS</span>
+        <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm hover:border-blue-500/50 transition">pfSense</span>
+        <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm hover:border-blue-500/50 transition">WireGuard</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 border-t border-gray-700 py-6 text-center text-gray-500 text-sm">
+    <p>&copy; 2026 Dedy Ods. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+      document.getElementById('mobileMenu')?.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

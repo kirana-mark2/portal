@@ -1,0 +1,17 @@
+services:
+  portal:
+    build: .
+    container_name: portal
+    environment:
+      ACCESS_TOKEN_EXPIRE_MINUTES: '60'
+      ALGORITHM: HS256
+      SECRET_KEY: super-secret-key-change-me
+    image: dedyods/portal:latest
+    network_mode: host
+    volumes:
+    - portal_data:/app/app/db
+    - portal_uploads:/app/app/static/uploads
+version: '3.9'
+volumes:
+  portal_data: null
+  portal_uploads: null

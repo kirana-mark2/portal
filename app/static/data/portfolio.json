@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "name": "Network Monitoring Dashboard",
+    "description": "Dashboard monitoring jaringan real-time menggunakan Grafana + Prometheus. Menampilkan metrik bandwidth, latency, packet loss, dan status perangkat jaringan.",
+    "tech": [
+      "Grafana",
+      "Prometheus",
+      "SNMP",
+      "Docker"
+    ],
+    "image": "/static/img/portfolio/monitoring.jpg",
+    "gallery": [
+      "/static/img/portfolio/monitoring-1.jpg",
+      "/static/img/portfolio/monitoring-2.jpg"
+    ],
+    "github": "https://github.com/dedyods/network-monitoring",
+    "demo": "https://monitoring.dedyods.dev"
+  },
+  {
+    "id": 2,
+    "name": "Automated Network Config Backup",
+    "description": "Sistem backup konfigurasi jaringan otomatis menggunakan Python + Ansible. Mendukung multi-vendor: Cisco, Fortigate, MikroTik.",
+    "tech": [
+      "Python",
+      "Ansible",
+      "Netmiko",
+      "Git"
+    ],
+    "image": "/static/img/portfolio/automation.jpg",
+    "gallery": [
+      "/static/img/portfolio/automation-1.jpg"
+    ],
+    "github": "https://github.com/dedyods/net-backup",
+    "demo": null
+  },
+  {
+    "id": 3,
+    "name": "SD-WAN Implementation",
+    "description": "Implementasi SD-WAN untuk koneksi multi-site enterprise. Menggunakan FortiGate sebagai SD-WAN controller dengan failover otomatis.",
+    "tech": [
+      "Fortigate",
+      "SD-WAN",
+      "IPSec",
+      "OSPF"
+    ],
+    "image": "/static/img/portfolio/sdwan.jpg",
+    "gallery": [
+      "/static/img/portfolio/sdwan-1.jpg",
+      "/static/img/portfolio/sdwan-2.jpg"
+    ],
+    "github": null,
+    "demo": null
+  },
+  {
+    "id": 4,
+    "name": "Containerized Network Lab",
+    "description": "Lab jaringan virtual menggunakan Docker Container. Simulasi topologi jaringan kompleks dengan router, switch, dan server.",
+    "tech": [
+      "Docker",
+      "Docker Compose",
+      "Linux",
+      "BIRD"
+    ],
+    "image": "/static/img/portfolio/container-lab.jpg",
+    "gallery": [
+      "/static/img/portfolio/container-lab-1.jpg"
+    ],
+    "github": "https://github.com/dedyods/container-netlab",
+    "demo": null
+  },
+  {
+    "id": 5,
+    "name": "Network Troubleshooting AI Assistant",
+    "description": "AI assistant untuk membantu troubleshooting jaringan. Menggunakan LLM untuk analisis log dan rekomendasi perbaikan.",
+    "tech": [
+      "Python",
+      "OpenAI API",
+      "FastAPI",
+      "React"
+    ],
+    "image": "/static/img/portfolio/ai-assistant.jpg",
+    "gallery": [
+      "/static/img/portfolio/ai-assistant-1.jpg",
+      "/static/img/portfolio/ai-assistant-2.jpg"
+    ],
+    "github": "https://github.com/dedyods/net-ai-assist",
+    "demo": "https://ai.dedyods.dev"
+  },
+  {
+    "id": 6,
+    "name": "MikroTik Hotspot Manager",
+    "description": "Sistem manajemen hotspot MikroTik dengan user management, billing, dan reporting. Web-based admin panel.",
+    "tech": [
+      "MikroTik",
+      "PHP",
+      "MySQL",
+      "API"
+    ],
+    "image": "/static/img/portfolio/hotspot.jpg",
+    "gallery": [
+      "/static/img/portfolio/hotspot-1.jpg"
+    ],
+    "github": "https://github.com/dedyods/mikrotik-hotspot",
+    "demo": null
+  }
+]

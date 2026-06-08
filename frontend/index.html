@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dedy Ods — Network Engineer</title>
+  <link href="/static/tailwind.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans antialiased">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-800/90 backdrop-blur-md border-b border-gray-700 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold text-blue-400 flex items-center gap-2">
+        <i class="fas fa-network-wired"></i> Dedy Ods
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm">
+        <a href="/" class="hover:text-blue-400 transition">Beranda</a>
+        <a href="/about" class="hover:text-blue-400 transition">Tentang</a>
+        <a href="/portfolio" class="hover:text-blue-400 transition">Portfolio</a>
+        <a href="/articles" class="hover:text-blue-400 transition">Artikel</a>
+        <a href="/contact" class="hover:text-blue-400 transition">Kontak</a>
+        <a href="/login" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-sm font-semibold">
+          <i class="fas fa-sign-in-alt mr-1"></i> Login
+        </a>
+      </div>
+      <!-- Mobile menu button -->
+      <button id="mobileMenuBtn" class="md:hidden text-gray-300 hover:text-blue-400">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-gray-800 border-t border-gray-700 px-6 py-4 space-y-3 text-sm">
+      <a href="/" class="block hover:text-blue-400">Beranda</a>
+      <a href="/about" class="block hover:text-blue-400">Tentang</a>
+      <a href="/portfolio" class="block hover:text-blue-400">Portfolio</a>
+      <a href="/articles" class="block hover:text-blue-400">Artikel</a>
+      <a href="/contact" class="block hover:text-blue-400">Kontak</a>
+      <a href="/login" class="block text-blue-400 font-semibold">Login</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <!-- Background gradient -->
+    <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-blue-900/20 to-gray-900"></div>
+    <div class="absolute top-20 left-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl"></div>
+
+    <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+      <!-- Profile Photo -->
+      <div class="mb-8">
+        <div class="w-36 h-36 mx-auto rounded-full bg-gradient-to-br from-blue-500 to-blue-700 p-1 shadow-2xl shadow-blue-500/20">
+          <div class="w-full h-full rounded-full bg-gray-800 flex items-center justify-center overflow-hidden">
+            <i class="fas fa-user text-5xl text-gray-500"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Name & Title -->
+      <h1 class="text-5xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-white to-blue-400 bg-clip-text text-transparent">
+        Dedy Ods
+      </h1>
+      <p class="text-xl md:text-2xl text-blue-400 font-semibold mb-6">
+        <i class="fas fa-server mr-2"></i> Network Engineer
+      </p>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+        Spesialis infrastruktur jaringan dengan pengalaman dalam desain, implementasi, dan troubleshooting jaringan enterprise.
+        Berfokus pada keamanan jaringan, otomatisasi, dan monitoring.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/portfolio" class="px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2">
+          <i class="fas fa-briefcase"></i> Lihat Portfolio
+        </a>
+        <a href="/articles" class="px-8 py-3 border border-gray-600 text-gray-300 font-semibold rounded-lg hover:border-blue-400 hover:text-blue-400 transition flex items-center justify-center gap-2">
+          <i class="fas fa-book-open"></i> Baca Artikel
+        </a>
+      </div>
+
+      <!-- Social Links -->
+      <div class="mt-12 flex justify-center gap-6">
+        <a href="https://github.com/dedyods" target="_blank" class="text-gray-500 hover:text-blue-400 transition text-2xl">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://linkedin.com/in/dedyods" target="_blank" class="text-gray-500 hover:text-blue-400 transition text-2xl">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="mailto:dedy@example.com" class="text-gray-500 hover:text-blue-400 transition text-2xl">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <i class="fas fa-chevron-down text-gray-500 text-xl"></i>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 border-t border-gray-700 py-6 text-center text-gray-500 text-sm">
+    <p>&copy; 2026 Dedy Ods. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+      document.getElementById('mobileMenu')?.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

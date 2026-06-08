@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Dedy Ods</title>
+  <link href="/static/tailwind.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans antialiased">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-800/90 backdrop-blur-md border-b border-gray-700 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold text-blue-400 flex items-center gap-2">
+        <i class="fas fa-network-wired"></i> Dedy Ods
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm">
+        <a href="/" class="hover:text-blue-400 transition">Beranda</a>
+        <a href="/about" class="hover:text-blue-400 transition">Tentang</a>
+        <a href="/portfolio" class="text-blue-400 font-semibold">Portfolio</a>
+        <a href="/articles" class="hover:text-blue-400 transition">Artikel</a>
+        <a href="/contact" class="hover:text-blue-400 transition">Kontak</a>
+        <a href="/login" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-sm font-semibold">
+          <i class="fas fa-sign-in-alt mr-1"></i> Login
+        </a>
+      </div>
+      <button id="mobileMenuBtn" class="md:hidden text-gray-300 hover:text-blue-400">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-gray-800 border-t border-gray-700 px-6 py-4 space-y-3 text-sm">
+      <a href="/" class="block hover:text-blue-400">Beranda</a>
+      <a href="/about" class="block hover:text-blue-400">Tentang</a>
+      <a href="/portfolio" class="block text-blue-400 font-semibold">Portfolio</a>
+      <a href="/articles" class="block hover:text-blue-400">Artikel</a>
+      <a href="/contact" class="block hover:text-blue-400">Kontak</a>
+      <a href="/login" class="block text-blue-400 font-semibold">Login</a>
+    </div>
+  </nav>
+
+  <!-- Portfolio Section -->
+  <section class="max-w-6xl mx-auto px-6 py-16">
+    <div class="text-center mb-16">
+      <h1 class="text-4xl font-bold mb-4 bg-gradient-to-r from-white to-blue-400 bg-clip-text text-transparent">
+        Portfolio
+      </h1>
+      <p class="text-gray-400 max-w-2xl mx-auto">Kumpulan project jaringan yang pernah saya kerjakan.</p>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards loaded dynamically -->
+    </div>
+  </section>
+
+  <!-- Portfolio Modal -->
+  <div id="portfolioModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closePortfolioModal()"></div>
+    <div class="absolute inset-4 md:inset-10 lg:inset-20 bg-gray-800 rounded-2xl overflow-hidden flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-700">
+        <h2 id="modalTitle" class="text-xl font-bold"></h2>
+        <button onclick="closePortfolioModal()" class="w-10 h-10 rounded-lg bg-gray-700 hover:bg-gray-600 transition flex items-center justify-center">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <!-- Modal Body -->
+      <div class="flex-1 overflow-y-auto p-6">
+        <div id="modalImage" class="w-full h-48 bg-gray-700 rounded-xl mb-6 flex items-center justify-center">
+          <i class="fas fa-image text-4xl text-gray-500"></i>
+        </div>
+        <div id="modalTech" class="flex flex-wrap gap-2 mb-4"></div>
+        <p id="modalDesc" class="text-gray-400 leading-relaxed mb-6"></p>
+        <div id="modalGallery" class="grid grid-cols-2 gap-4 mb-6"></div>
+        <div id="modalLinks" class="flex gap-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 border-t border-gray-700 py-6 text-center text-gray-500 text-sm">
+    <p>&copy; 2026 Dedy Ods. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile menu
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+      document.getElementById('mobileMenu')?.classList.toggle('hidden');
+    });
+
+    // Load portfolio data
+    let portfolioData = [];
+    fetch('/static/data/portfolio.json')
+      .then(r => r.json())
+      .then(data => {
+        portfolioData = data;
+        renderPortfolio(data);
+      })
+      .catch(() => {
+        document.getElementById('portfolioGrid').innerHTML = '<p class="text-gray-500 col-span-3 text-center">Gagal memuat data portfolio.</p>';
+      });
+
+    function renderPortfolio(items) {
+      const grid = document.getElementById('portfolioGrid');
+      grid.innerHTML = items.map(p => `
+        <div class="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden hover:border-blue-500/50 transition group cursor-pointer" onclick="openPortfolioModal(${p.id})">
+          <div class="h-48 bg-gray-700 flex items-center justify-center group-hover:bg-gray-600 transition">
+            <i class="fas fa-project-diagram text-4xl text-gray-500 group-hover:text-blue-400 transition"></i>
+          </div>
+          <div class="p-5">
+            <h3 class="font-semibold text-lg mb-2 group-hover:text-blue-400 transition">${p.name}</h3>
+            <p class="text-gray-500 text-sm mb-3 line-clamp-2">${p.description}</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              ${p.tech.map(t => `<span class="px-2 py-1 bg-blue-600/20 text-blue-400 rounded text-xs">${t}</span>`).join('')}
+            </div>
+            <button class="text-blue-400 text-sm font-semibold hover:text-blue-300 transition flex items-center gap-1">
+              <i class="fas fa-eye"></i> Lihat Detail
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openPortfolioModal(id) {
+      const p = portfolioData.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modalTitle').textContent = p.name;
+      document.getElementById('modalDesc').textContent = p.description;
+      document.getElementById('modalTech').innerHTML = p.tech.map(t => `<span class="px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full text-sm">${t}</span>`).join('');
+      document.getElementById('modalGallery').innerHTML = p.gallery.map(g => `<div class="h-32 bg-gray-700 rounded-lg flex items-center justify-center"><i class="fas fa-image text-2xl text-gray-500"></i></div>`).join('');
+      document.getElementById('modalLinks').innerHTML = [
+        p.github ? `<a href="${p.github}" target="_blank" class="px-4 py-2 bg-gray-700 rounded-lg hover:bg-gray-600 transition flex items-center gap-2"><i class="fab fa-github"></i> GitHub</a>` : '',
+        p.demo ? `<a href="${p.demo}" target="_blank" class="px-4 py-2 bg-blue-600 rounded-lg hover:bg-blue-700 transition flex items-center gap-2"><i class="fas fa-external-link-alt"></i> Demo</a>` : ''
+      ].join('');
+      document.getElementById('portfolioModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePortfolioModal() {
+      document.getElementById('portfolioModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+  </script>
+</body>
+</html>
